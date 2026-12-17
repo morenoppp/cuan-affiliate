@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CUAN — Platform Konten Video Promosi AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cuan: {
+              white: '#FFFFFF',
+              offwhite: '#FAF9F6',
+              cream: '#F4F1EB',
+              beige: '#E8E2D6',
+              sand: '#D8CFC0',
+              muted: '#736D65',
+              charcoal: '#1A1918',
+              black: '#111110',
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+          },
+          borderRadius: {
+            card: '20px',
+            btn: '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --bg-offwhite: #FAF9F6;
+      --bg-cream: #F4F1EB;
+      --border-soft: #E8E2D6;
+      --ink: #111110;
+      --muted: #736D65;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #FFFFFF;
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .logo-wordmark {
+      font-family: var(--font-heading);
+    }
+
+    button, input, textarea, select {
+      font-family: var(--font-body);
+    }
+
+    .heading-hero {
+      font-size: clamp(2.375rem, 5.2vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.038em;
+    }
+
+    .heading-section {
+      font-size: clamp(1.875rem, 3.6vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .heading-card {
+      font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .navbar-scrolled {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(17, 17, 16, 0.06);
+    }
+
+    .card-base {
+      border-radius: 20px;
+      border: 1px solid #EAE5DC;
+      background-color: #FFFFFF;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    .card-base:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -18px rgba(17, 17, 16, 0.12);
+      border-color: #D8CFC0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes softOrbit {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(6px, -8px) scale(1.03); }
+    }
+
+    .animate-float-slow {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    .animate-orbit-soft {
+      animation: softOrbit 8s ease-in-out infinite;
+    }
+
+    .hero-image-mask {
+      background: linear-gradient(90deg, #FAF9F6 0%, #FAF9F6 34%, rgba(250, 249, 246, 0.78) 54%, rgba(250, 249, 246, 0.08) 78%, rgba(250, 249, 246, 0) 100%);
+    }
+
+    @media (max-width: 1023px) {
+      .hero-image-mask {
+        background: linear-gradient(180deg, rgba(250, 249, 246, 0.96) 0%, rgba(250, 249, 246, 0.88) 55%, rgba(250, 249, 246, 0.45) 100%);
+      }
+    }
+
+    .input-field {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid #E2DBD0;
+      background-color: #FFFFFF;
+      padding: 0.78rem 1rem;
+      font-size: 0.9375rem;
+      color: #111110;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #111110;
+      box-shadow: 0 0 0 3px rgba(17, 17, 16, 0.06);
+    }
+
+    .input-field.input-error {
+      border-color: #B42318;
+      box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.08);
+    }
+
+    .view-panel {
+      display: none;
+      animation: viewFade 0.35s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .portfolio-img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portfolio-card:hover .portfolio-img {
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body class="bg-white text-cuan-black">
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-18 py-4 flex items-center justify-between">
+      <a href="#home" data-nav="landing" data-scroll="home" class="logo-wordmark text-xl sm:text-2xl font-extrabold tracking-tight text-cuan-black">
+        CUAN<span class="text-cuan-muted">.</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cuan-muted">
+        <a href="#home" data-nav="landing" data-scroll="home" class="hover:text-cuan-black transition-colors">Home</a>
+        <a href="#layanan" data-nav="landing" data-scroll="layanan" class="hover:text-cuan-black transition-colors">Layanan</a>
+        <a href="#portfolio" data-nav="landing" data-scroll="portfolio" class="hover:text-cuan-black transition-colors">Portfolio</a>
+        <a href="#cara-kerja" data-nav="landing" data-scroll="cara-kerja" class="hover:text-cuan-black transition-colors">Cara Kerja</a>
+        <a href="#harga" data-nav="landing" data-scroll="harga" class="hover:text-cuan-black transition-colors">Harga</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="nav-cta-btn" type="button" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-cuan-black text-white px-5 py-2.5 text-xs sm:text-sm font-bold hover:bg-cuan-charcoal transition-colors">
+          Mulai Sekarang
+        </button>
+        <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-cuan-beige bg-white text-cuan-black hover:bg-cuan-cream transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-cuan-beige px-5 py-5 space-y-3 shadow-sm">
+      <a href="#home" data-nav="landing" data-scroll="home" class="block py-2 text-sm font-medium text-cuan-black">Home</a>
+      <a href="#layanan" data-nav="landing" data-scroll="layanan" class="block py-2 text-sm font-medium text-cuan-black">Layanan</a>
+      <a href="#portfolio" data-nav="landing" data-scroll="portfolio" class="block py-2 text-sm font-medium text-cuan-black">Portfolio</a>
+      <a href="#cara-kerja" data-nav="landing" data-scroll="cara-kerja" class="block py-2 text-sm font-medium text-cuan-black">Cara Kerja</a>
+      <a href="#harga" data-nav="landing" data-scroll="harga" class="block py-2 text-sm font-medium text-cuan-black">Harga</a>
+      <button id="mobile-cta-btn" type="button" class="w-full mt-2 rounded-full bg-cuan-black text-white px-5 py-3 text-sm font-bold">
+        Mulai Sekarang
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+  <main id="view-landing" class="view-panel active">
+
+    <!-- 3. HERO SECTION -->
+    <section id="home" class="relative min-h-[88vh] pt-24 flex items-center bg-cuan-offwhite overflow-hidden">
+      <div class="absolute inset-0">
+        <img
+          src="assets/image-01.jpg"
+          alt="Content creator muda di studio kreatif minimalis CUAN"
+          class="w-full h-full object-cover object-right"
+        />
+        <div class="hero-image-mask absolute inset-0"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full py-16 lg:py-24">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-cuan-sand bg-white/85 backdrop-blur-sm px-4 py-1.5 text-xs font-medium text-cuan-muted mb-7">
+            <span class="w-1.5 h-1.5 rounded-full bg-cuan-black"></span>
+            Studio Konten Promosi Berbasis AI
+          </div>
+
+          <h1 class="heading-hero text-cuan-black mb-6">
+            Ubah Produk Jadi Konten yang <span class="italic font-semibold">Menghasilkan.</span>
+          </h1>
+
+          <p class="text-[14px] sm:text-[16px] text-cuan-muted leading-relaxed mb-9 max-w-md">
+            Konten promosi berbasis AI yang dirancang untuk membantu kamu membuat video affiliate lebih mudah, cepat, dan profesional.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5">
+            <button id="hero-start-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-cuan-black text-white px-7 py-3.5 text-xs sm:text-sm font-bold hover:bg-cuan-charcoal transition-all hover:-translate-y-0.5">
+              Mulai Sekarang
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+            <button id="hero-portfolio-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full border border-cuan-charcoal/20 bg-white/90 backdrop-blur-sm text-cuan-black px-7 py-3.5 text-xs sm:text-sm font-bold hover:bg-cuan-cream transition-all">
+              Lihat Portfolio
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION LAYANAN -->
+    <section id="layanan" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="text-xs font-medium uppercase tracking-[0.14em] text-cuan-muted mb-3">Layanan Kami</p>
+          <h2 class="heading-section text-cuan-black">
+            Semua Kebutuhan Konten Promosi, Dalam Satu Tempat.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Card 1 -->
+          <article class="card-base overflow-hidden flex flex-col reveal">
+            <div class="aspect-[4/3] overflow-hidden bg-cuan-cream">
+              <img
+                src="assets/image-02.jpg"
+                alt="AI Product Video produk skincare di atas meja cream"
+                loading="lazy"
+                class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+            <div class="p-6 sm:p-7 flex flex-col flex-1">
+              <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-cuan-muted mb-2">01 / Produk</span>
+              <h3 class="heading-card text-cuan-black mb-2.5">AI Product Video</h3>
+              <p class="text-sm text-cuan-muted leading-relaxed">
+                Video promosi produk dengan visual menarik dan profesional.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card-base overflow-hidden flex flex-col reveal" style="transition-delay: 80ms;">
+            <div class="aspect-[4/3] overflow-hidden bg-cuan-cream">
+              <img
+                src="assets/image-03.jpg"
+                alt="AI Affiliate Content creator merekam dengan smartphone dan tripod mini"
+                loading="lazy"
+                class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+            <div class="p-6 sm:p-7 flex flex-col flex-1">
+              <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-cuan-muted mb-2">02 / Affiliate</span>
+              <h3 class="heading-card text-cuan-black mb-2.5">AI Affiliate Content</h3>
+              <p class="text-sm text-cuan-muted leading-relaxed">
+                Konten affiliate yang siap digunakan untuk promosi berbagai produk.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card-base overflow-hidden flex flex-col reveal" style="transition-delay: 160ms;">
+            <div class="aspect-[4/3] overflow-hidden bg-cuan-cream">
+              <img
+                src="assets/image-04.jpg"
+                alt="AI Motion Visual botol kosmetik dengan efek percikan air dinamis"
+                loading="lazy"
+                class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+            <div class="p-6 sm:p-7 flex flex-col flex-1">
+              <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-cuan-muted mb-2">03 / Motion</span>
+              <h3 class="heading-card text-cuan-black mb-2.5">AI Motion Visual</h3>
+              <p class="text-sm text-cuan-muted leading-relaxed">
+                Visual produk dinamis dengan sentuhan animasi yang lebih menarik.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION PORTFOLIO / CONTOH HASIL -->
+    <section id="portfolio" class="py-20 sm:py-28 bg-cuan-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div class="max-w-xl">
+            <p class="text-xs font-medium uppercase tracking-[0.14em] text-cuan-muted mb-3">Portfolio Konsep</p>
+            <h2 class="heading-section text-cuan-black">
+              Lihat Bagaimana Produk Bisa Terlihat Lebih Menarik.
+            </h2>
+          </div>
+
+          <div id="portfolio-filters" class="flex flex-wrap gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <p class="text-xs text-cuan-muted mb-8 reveal">
+          *Seluruh sampel di bawah merupakan pratinjau konsep visual statis yang menggambarkan arahan gaya produksi CUAN.
+        </p>
+
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION VISUAL ANIMASI -->
+    <section class="py-20 sm:py-28 bg-cuan-cream overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="relative rounded-[28px] overflow-hidden bg-[#F2ECE2] border border-cuan-beige min-h-[420px] sm:min-h-[490px] flex items-center reveal">
+          <img
+            src="assets/image-05.jpg"
+            alt="Botol serum skincare melayang artistik dengan tetesan air transparan"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover object-right animate-float-slow"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#F2ECE2] via-[#F2ECE2]/92 to-transparent md:via-[#F2ECE2]/65"></div>
+
+          <!-- Soft floating decorative elements -->
+          <div class="hidden sm:block absolute top-12 right-1/3 w-12 h-12 rounded-full bg-white/35 backdrop-blur-md border border-white/50 animate-orbit-soft pointer-events-none"></div>
+          <div class="hidden sm:block absolute bottom-16 right-1/4 w-7 h-7 rounded-full bg-white/30 backdrop-blur-sm border border-white/40 animate-float-slow pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-lg p-8 sm:p-14">
+            <span class="inline-flex items-center gap-2 rounded-full bg-white/80 border border-cuan-sand px-3.5 py-1 text-[11px] font-medium text-cuan-muted mb-5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              Arahan Visual Dinamis
+            </span>
+            <h2 class="heading-section text-cuan-black mb-4">
+              Bukan Sekadar Gambar, Buat Produk Terlihat Lebih Hidup.
+            </h2>
+            <p class="text-sm sm:text-[15px] text-cuan-muted leading-relaxed mb-7">
+              Komposisi pencahayaan studio, kedalaman ruang, dan efek gerak halus membantu produk tampil menonjol di tengah linimasa yang padat.
+            </p>
+            <button id="motion-cta-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-cuan-black text-white px-6 py-3 text-xs sm:text-sm font-bold hover:bg-cuan-charcoal transition-colors">
+              Lihat Paket Produksi
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECTION KEUNGGULAN -->
+    <section class="py-20 sm:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-xl mb-14 reveal">
+          <p class="text-xs font-medium uppercase tracking-[0.14em] text-cuan-muted mb-3">Keunggulan</p>
+          <h2 class="heading-section text-cuan-black">
+            Kenapa Memilih CUAN?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="card-base p-7 reveal">
+            <div class="w-11 h-11 rounded-2xl bg-cuan-cream flex items-center justify-center mb-5 text-cuan-black">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="heading-card text-cuan-black mb-2">Proses lebih praktis.</h3>
+            <p class="text-sm text-cuan-muted">Alur pemesanan ringkas dari pemilihan paket hingga pengiriman materi akhir.</p>
+          </div>
+
+          <div class="card-base p-7 reveal" style="transition-delay: 60ms;">
+            <div class="w-11 h-11 rounded-2xl bg-cuan-cream flex items-center justify-center mb-5 text-cuan-black">
+              <i data-lucide="aperture" class="w-5 h-5"></i>
+            </div>
+            <h3 class="heading-card text-cuan-black mb-2">Visual lebih profesional.</h3>
+            <p class="text-sm text-cuan-muted">Standar pencahayaan dan komposisi editorial agar brand terlihat lebih meyakinkan.</p>
+          </div>
+
+          <div class="card-base p-7 reveal" style="transition-delay: 120ms;">
+            <div class="w-11 h-11 rounded-2xl bg-cuan-cream flex items-center justify-center mb-5 text-cuan-black">
+              <i data-lucide="clapperboard" class="w-5 h-5"></i>
+            </div>
+            <h3 class="heading-card text-cuan-black mb-2">Cocok untuk kebutuhan affiliate.</h3>
+            <p class="text-sm text-cuan-muted">Dirancang khusus untuk kebutuhan konten produk fisik maupun produk digital.</p>
+          </div>
+
+          <div class="card-base p-7 reveal" style="transition-delay: 180ms;">
+            <div class="w-11 h-11 rounded-2xl bg-cuan-cream flex items-center justify-center mb-5 text-cuan-black">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <h3 class="heading-card text-cuan-black mb-2">Pilihan paket fleksibel.</h3>
+            <p class="text-sm text-cuan-muted">Tersedia opsi Basic, Pro, hingga Premium yang menyesuaikan skala kampanye kamu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SECTION CARA KERJA -->
+    <section id="cara-kerja" class="py-20 sm:py-28 bg-cuan-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="text-xs font-medium uppercase tracking-[0.14em] text-cuan-muted mb-3">Cara Kerja</p>
+          <h2 class="heading-section text-cuan-black">
+            Mulai dari Ide, Sampai Konten Siap Digunakan.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div class="card-base overflow-hidden flex flex-col reveal">
+            <div class="aspect-[4/3] bg-cuan-cream overflow-hidden">
+              <img
+                src="assets/image-06.jpg"
+                alt="Langkah 1 Pilih Paket"
+                loading="lazy"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+            <div class="p-6 sm:p-7">
+              <span class="font-heading text-xs font-extrabold tracking-widest text-cuan-muted">01</span>
+              <h3 class="heading-card text-cuan-black mt-1.5 mb-2">Pilih Paket</h3>
+              <p class="text-sm text-cuan-muted">Pilih layanan sesuai kebutuhan konten.</p>
+            </div>
+          </div>
+
+          <div class="card-base overflow-hidden flex flex-col reveal" style="transition-delay: 80ms;">
+            <div class="aspect-[4/3] bg-cuan-cream overflow-hidden">
+              <img
+                src="assets/image-07.jpg"
+                alt="Langkah 2 Kirim Detail Produk"
+                loading="lazy"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+            <div class="p-6 sm:p-7">
+              <span class="font-heading text-xs font-extrabold tracking-widest text-cuan-muted">02</span>
+              <h3 class="heading-card text-cuan-black mt-1.5 mb-2">Kirim Detail Produk</h3>
+              <p class="text-sm text-cuan-muted">Masukkan informasi produk, referensi, dan kebutuhan video.</p>
+            </div>
+          </div>
+
+          <div class="card-base overflow-hidden flex flex-col reveal" style="transition-delay: 160ms;">
+            <div class="aspect-[4/3] bg-cuan-cream overflow-hidden">
+              <img
+                src="assets/image-08.jpg"
+                alt="Langkah 3 Terima Hasil"
+                loading="lazy"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+            <div class="p-6 sm:p-7">
+              <span class="font-heading text-xs font-extrabold tracking-widest text-cuan-muted">03</span>
+              <h3 class="heading-card text-cuan-black mt-1.5 mb-2">Terima Hasil</h3>
+              <p class="text-sm text-cuan-muted">Tim CUAN memproses pesanan dan mengirimkan hasil sesuai paket yang dipilih.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SECTION HARGA / PRICING -->
+    <section id="harga" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+          <p class="text-xs font-medium uppercase tracking-[0.14em] text-cuan-muted mb-3">Harga & Paket</p>
+          <h2 class="heading-section text-cuan-black mb-4">
+            Pilih Paket yang Sesuai Kebutuhanmu.
+          </h2>
+          <p class="text-sm text-cuan-muted">
+            Tarif, kuota video, dan ketentuan revisi dapat diatur langsung pada objek konfigurasi <code class="px-1.5 py-0.5 rounded bg-cuan-cream text-cuan-black text-xs">CUAN_CONFIG</code> sebelum peluncuran resmi.
+          </p>
+        </div>
+
+        <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+          <!-- Rendered from CUAN_CONFIG by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SECTION CTA -->
+    <section class="py-20 sm:py-24 bg-cuan-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="rounded-[28px] bg-cuan-cream border border-cuan-beige overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center reveal">
+          <div class="md:col-span-7 p-8 sm:p-14">
+            <h2 class="heading-section text-cuan-black mb-4">
+              Siap Membuat Konten yang Lebih Menarik?
+            </h2>
+            <p class="text-sm sm:text-base text-cuan-muted mb-8 max-w-md">
+              Mulai perjalanan promosi produkmu bersama CUAN.
+            </p>
+            <button id="bottom-cta-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-cuan-black text-white px-8 py-3.5 text-xs sm:text-sm font-bold hover:bg-cuan-charcoal transition-all hover:-translate-y-0.5">
+              Pesan Sekarang
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="md:col-span-5 h-64 md:h-full">
+            <img
+              src="assets/image-09.jpg"
+              alt="Koleksi botol skincare minimalis di atas batu travertine"
+              loading="lazy"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: CHECKOUT ==================== -->
+  <section id="view-checkout" class="view-panel pt-28 pb-24 bg-cuan-offwhite min-h-screen">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <button id="back-to-landing-btn" type="button" class="inline-flex items-center gap-2 text-sm font-medium text-cuan-muted hover:text-cuan-black transition-colors mb-8">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        Kembali ke Beranda
+      </button>
+
+      <!-- Step indicator -->
+      <div class="flex items-center gap-3 text-xs font-medium text-cuan-muted mb-6">
+        <span class="inline-flex items-center gap-1.5 text-cuan-black font-bold">
+          <span class="w-5 h-5 rounded-full bg-cuan-black text-white inline-flex items-center justify-center text-[10px]">1</span>
+          Checkout
+        </span>
+        <span class="w-8 h-px bg-cuan-sand"></span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-cuan-beige text-cuan-muted inline-flex items-center justify-center text-[10px]">2</span>
+          Pembayaran
+        </span>
+      </div>
+
+      <h1 class="heading-section text-cuan-black mb-10">Lengkapi Pesananmu.</h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left column: Form -->
+        <form id="checkout-form" novalidate class="lg:col-span-7 bg-white rounded-[24px] border border-cuan-beige p-6 sm:p-8 space-y-5">
+          <div>
+            <label for="input-name" class="block text-sm font-medium text-cuan-black mb-1.5">Nama lengkap <span class="text-red-700">*</span></label>
+            <input id="input-name" type="text" placeholder="Contoh: Nadia Putri" class="input-field" />
+            <p id="err-name" class="hidden text-xs text-red-700 mt-1.5"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="input-email" class="block text-sm font-medium text-cuan-black mb-1.5">Email aktif <span class="text-red-700">*</span></label>
+              <input id="input-email" type="email" placeholder="nama@email.com" class="input-field" />
+              <p id="err-email" class="hidden text-xs text-red-700 mt-1.5"></p>
+            </div>
+            <div>
+              <label for="input-whatsapp" class="block text-sm font-medium text-cuan-black mb-1.5">Nomor WhatsApp <span class="text-red-700">*</span></label>
+              <input id="input-whatsapp" type="tel" placeholder="08xxxxxxxxxx" class="input-field" />
+              <p id="err-whatsapp" class="hidden text-xs text-red-700 mt-1.5"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="input-product" class="block text-sm font-medium text-cuan-black mb-1.5">Nama produk yang akan dipromosikan <span class="text-red-700">*</span></label>
+            <input id="input-product" type="text" placeholder="Contoh: Serum Hydrating 30ml" class="input-field" />
+            <p id="err-product" class="hidden text-xs text-red-700 mt-1.5"></p>
+          </div>
+
+          <div>
+            <label for="input-link" class="block text-sm font-medium text-cuan-black mb-1.5">Link produk atau marketplace <span class="text-red-700">*</span></label>
+            <input id="input-link" type="url" placeholder="https://..." class="input-field" />
+            <p id="err-link" class="hidden text-xs text-red-700 mt-1.5"></p>
+          </div>
+
+          <div>
+            <label for="input-notes" class="block text-sm font-medium text-cuan-black mb-1.5">Catatan tambahan</label>
+            <textarea id="input-notes" rows="3" placeholder="Tuliskan konsep, target audiens, atau referensi gaya yang diinginkan..." class="input-field resize-none"></textarea>
+          </div>
+
+          <div>
+            <label for="input-file" class="block text-sm font-medium text-cuan-black mb-1.5">Upload foto produk atau referensi <span class="text-cuan-muted font-normal">(opsional)</span></label>
+            <div class="rounded-2xl border border-dashed border-cuan-sand bg-cuan-offwhite p-5 text-center hover:border-cuan-black transition-colors">
+              <input id="input-file" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+              <label for="input-file" class="cursor-pointer flex flex-col items-center gap-2">
+                <span class="w-10 h-10 rounded-full bg-white border border-cuan-beige flex items-center justify-center text-cuan-black">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                </span>
+                <span class="text-xs font-medium text-cuan-black">Pilih file gambar (JPG, PNG, WebP — maks. 5 MB)</span>
+                <span id="upload-filename" class="text-xs text-cuan-muted">Belum ada file dipilih</span>
+              </label>
+              <div id="upload-preview-wrap" class="hidden mt-4 flex items-center justify-center gap-3">
+                <img id="upload-preview-img" src="" alt="Pratinjau referensi" class="w-16 h-16 rounded-xl object-cover border border-cuan-beige" />
+                <button id="remove-file-btn" type="button" class="text-xs font-medium text-red-700 hover:underline">Hapus file</button>
+              </div>
+            </div>
+            <p id="err-file" class="hidden text-xs text-red-700 mt-1.5"></p>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-cuan-black text-white px-7 py-4 text-sm font-bold hover:bg-cuan-charcoal transition-colors mt-2">
+            Lanjutkan ke Pembayaran
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Right column: Order Summary -->
+        <aside class="lg:col-span-5 bg-white rounded-[24px] border border-cuan-beige p-6 sm:p-8 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="heading-card text-cuan-black">Ringkasan Pesanan</h2>
+            <button id="change-package-btn" type="button" class="text-xs font-medium text-cuan-muted underline hover:text-cuan-black">Ganti Paket</button>
+          </div>
+
+          <div class="rounded-2xl bg-cuan-offwhite border border-cuan-beige p-5 mb-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.12em] text-cuan-muted font-medium">Paket Dipilih</p>
+                <h3 id="summary-pkg-name" class="font-heading text-xl font-bold text-cuan-black mt-0.5">PRO</h3>
+              </div>
+              <span id="summary-pkg-badge" class="hidden rounded-full bg-cuan-black text-white text-[10px] font-bold px-3 py-1">Populer</span>
+            </div>
+            <p id="summary-pkg-desc" class="text-xs text-cuan-muted mt-2"></p>
+            <ul id="summary-pkg-features" class="mt-4 space-y-2 text-xs text-cuan-black"></ul>
+          </div>
+
+          <div class="space-y-3 text-sm border-t border-cuan-beige pt-5">
+            <div class="flex justify-between gap-4">
+              <span class="text-cuan-muted">Harga paket</span>
+              <span id="summary-pkg-price" class="font-medium text-cuan-black"></span>
+            </div>
+            <div class="flex justify-between gap-4">
+              <span class="text-cuan-muted">Biaya tambahan</span>
+              <span id="summary-extra-fee" class="font-medium text-cuan-black"></span>
+            </div>
+            <div class="flex justify-between gap-4 border-t border-cuan-beige pt-3 text-base font-bold">
+              <span>Total Pembayaran</span>
+              <span id="summary-total"></span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-cuan-muted mt-5 leading-relaxed">
+            Data pesanan dan referensi produk akan dibawa otomatis ke halaman pembayaran tanpa perlu mengisi ulang.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: PAYMENT ==================== -->
+  <section id="view-payment" class="view-panel pt-28 pb-24 bg-cuan-offwhite min-h-screen">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <button id="back-to-checkout-btn" type="button" class="inline-flex items-center gap-2 text-sm font-medium text-cuan-muted hover:text-cuan-black transition-colors mb-8">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        Kembali ke Checkout
+      </button>
+
+      <!-- Step indicator -->
+      <div class="flex items-center gap-3 text-xs font-medium text-cuan-muted mb-6">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-cuan-beige text-cuan-black inline-flex items-center justify-center text-[10px]">✓</span>
+          Checkout
+        </span>
+        <span class="w-8 h-px bg-cuan-black"></span>
+        <span class="inline-flex items-center gap-1.5 text-cuan-black font-bold">
+          <span class="w-5 h-5 rounded-full bg-cuan-black text-white inline-flex items-center justify-center text-[10px]">2</span>
+          Pembayaran
+        </span>
+      </div>
+
+      <!-- Sub-view A: Payment Method Selection -->
+      <div id="payment-select-view">
+        <h1 class="heading-section text-cuan-black mb-3">Pilih Metode Pembayaran.</h1>
+        <p class="text-sm text-cuan-muted mb-9 max-w-2xl">
+          Mode pratinjau antarmuka: transaksi sungguhan, kode QRIS resmi, nomor rekening, dan verifikasi status wajib terhubung ke payment gateway resmi seperti <strong>Midtrans</strong> atau <strong>Xendit</strong> melalui backend dan webhook server.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Payment cards -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- QRIS -->
+            <button type="button" data-method="QRIS" class="payment-method-card w-full text-left rounded-[20px] border border-cuan-beige bg-white p-5 sm:p-6 transition-all flex items-start gap-4">
+              <span class="w-11 h-11 rounded-2xl bg-cuan-cream flex items-center justify-center text-cuan-black shrink-0">
+                <i data-lucide="qr-code" class="w-5 h-5"></i>
+              </span>
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-heading font-bold text-base text-cuan-black">QRIS</span>
+                  <span class="method-radio w-5 h-5 rounded-full border-2 border-cuan-sand flex items-center justify-center"></span>
+                </div>
+                <p class="text-xs sm:text-sm text-cuan-muted mt-1">
+                  Pembayaran melalui aplikasi bank atau dompet digital yang mendukung QRIS resmi (diterbitkan otomatis oleh payment gateway).
+                </p>
+              </div>
+            </button>
+
+            <!-- Transfer Bank -->
+            <button type="button" data-method="Transfer Bank" class="payment-method-card w-full text-left rounded-[20px] border border-cuan-beige bg-white p-5 sm:p-6 transition-all flex items-start gap-4">
+              <span class="w-11 h-11 rounded-2xl bg-cuan-cream flex items-center justify-center text-cuan-black shrink-0">
+                <i data-lucide="landmark" class="w-5 h-5"></i>
+              </span>
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-heading font-bold text-base text-cuan-black">Transfer Bank</span>
+                  <span class="method-radio w-5 h-5 rounded-full border-2 border-cuan-sand flex items-center justify-center"></span>
+                </div>
+                <p class="text-xs sm:text-sm text-cuan-muted mt-1">
+                  Pilihan bank & Virtual Account hanya ditampilkan setelah dikonfigurasi secara resmi pada sistem backend / gateway.
+                </p>
+              </div>
+            </button>
+
+            <!-- E-Wallet -->
+            <button type="button" data-method="E-Wallet" class="payment-method-card w-full text-left rounded-[20px] border border-cuan-beige bg-white p-5 sm:p-6 transition-all flex items-start gap-4">
+              <span class="w-11 h-11 rounded-2xl bg-cuan-cream flex items-center justify-center text-cuan-black shrink-0">
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+              </span>
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-heading font-bold text-base text-cuan-black">E-Wallet</span>
+                  <span class="method-radio w-5 h-5 rounded-full border-2 border-cuan-sand flex items-center justify-center"></span>
+                </div>
+                <p class="text-xs sm:text-sm text-cuan-muted mt-1">
+                  Mendukung dompet digital yang terintegrasi dengan Midtrans atau Xendit setelah akun merchant aktif.
+                </p>
+              </div>
+            </button>
+
+            <div id="payment-method-detail" class="rounded-2xl bg-cuan-cream/70 border border-cuan-beige p-5 text-xs text-cuan-muted leading-relaxed">
+              Pilih salah satu metode pembayaran di atas untuk melihat instruksi integrasi.
+            </div>
+            <p id="err-payment-method" class="hidden text-xs text-red-700"></p>
+          </div>
+
+          <!-- Order Summary -->
+          <aside class="lg:col-span-5 bg-white rounded-[24px] border border-cuan-beige p-6 sm:p-8 lg:sticky lg:top-24">
+            <h2 class="heading-card text-cuan-black mb-5">Ringkasan Transaksi</h2>
+            <dl class="space-y-3.5 text-sm">
+              <div class="flex justify-between gap-3">
+                <dt class="text-cuan-muted">Nomor pesanan</dt>
+                <dd id="pay-order-id" class="font-mono font-bold text-xs text-cuan-black"></dd>
+              </div>
+              <div class="flex justify-between gap-3">
+                <dt class="text-cuan-muted">Nama pelanggan</dt>
+                <dd id="pay-customer-name" class="font-medium text-cuan-black text-right"></dd>
+              </div>
+              <div class="flex justify-between gap-3">
+                <dt class="text-cuan-muted">Paket yang dibeli</dt>
+                <dd id="pay-package-name" class="font-medium text-cuan-black text-right"></dd>
+              </div>
+              <div class="flex justify-between gap-3">
+                <dt class="text-cuan-muted">Metode pembayaran</dt>
+                <dd id="pay-method-label" class="font-medium text-cuan-black text-right">Belum dipilih</dd>
+              </div>
+              <div class="flex justify-between gap-3 border-t border-cuan-beige pt-3.5 text-base font-bold">
+                <dt>Total pembayaran</dt>
+                <dd id="pay-total"></dd>
+              </div>
+            </dl>
+
+            <button id="pay-now-btn" type="button" class="w-full mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-cuan-black text-white px-7 py-4 text-sm font-bold hover:bg-cuan-charcoal transition-colors">
+              Bayar Sekarang
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </button>
+
+            <p class="text-[11px] text-cuan-muted mt-4 leading-relaxed">
+              Tombol ini hanya membuka simulasi status pembayaran untuk keperluan pratinjau UI dan tidak memproses pembayaran asli atau mengonfirmasi pelunasan server.
+            </p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Sub-view B: Payment Status Views -->
+      <div id="payment-status-view" class="hidden max-w-2xl mx-auto">
+        <!-- Demo state switcher -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+          <span class="text-[11px] font-medium text-cuan-muted mr-1">Pratinjau Status:</span>
+          <button type="button" data-status-preview="pending" class="status-pill rounded-full px-3.5 py-1.5 text-xs font-medium border border-cuan-beige bg-white hover:bg-cuan-cream">Menunggu</button>
+          <button type="button" data-status-preview="success" class="status-pill rounded-full px-3.5 py-1.5 text-xs font-medium border border-cuan-beige bg-white hover:bg-cuan-cream">Berhasil</button>
+          <button type="button" data-status-preview="failed" class="status-pill rounded-full px-3.5 py-1.5 text-xs font-medium border border-cuan-beige bg-white hover:bg-cuan-cream">Gagal</button>
+          <button type="button" data-status-preview="expired" class="status-pill rounded-full px-3.5 py-1.5 text-xs font-medium border border-cuan-beige bg-white hover:bg-cuan-cream">Kedaluwarsa</button>
+        </div>
+
+        <div id="status-card-content" class="bg-white rounded-[28px] border border-cuan-beige p-8 sm:p-12 text-center">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="text-center mt-6">
+          <button id="back-to-payment-select-btn" type="button" class="text-xs font-medium text-cuan-muted underline hover:text-cuan-black">
+            Kembali ke pilihan metode pembayaran
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. FOOTER -->
+  <footer class="bg-cuan-black text-white py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="logo-wordmark text-2xl font-extrabold tracking-tight text-white mb-4">
+            CUAN<span class="text-white/40">.</span>
+          </div>
+          <p class="text-sm text-white/65 max-w-sm leading-relaxed">
+            Platform layanan pembuatan konten video promosi berbasis AI untuk kebutuhan affiliate marketing, promosi produk digital, dan pemasaran online.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-heading text-sm font-bold text-white mb-4">Navigasi</h4>
+          <ul class="space-y-2.5 text-sm text-white/65">
+            <li><a href="#home" data-nav="landing" data-scroll="home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#layanan" data-nav="landing" data-scroll="layanan" class="hover:text-white transition-colors">Layanan</a></li>
+            <li><a href="#portfolio" data-nav="landing" data-scroll="portfolio" class="hover:text-white transition-colors">Portfolio</a></li>
+            <li><a href="#cara-kerja" data-nav="landing" data-scroll="cara-kerja" class="hover:text-white transition-colors">Cara Kerja</a></li>
+            <li><a href="#harga" data-nav="landing" data-scroll="harga" class="hover:text-white transition-colors">Harga</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="font-heading text-sm font-bold text-white mb-4">Kontak & Kanal</h4>
+          <ul id="footer-contacts" class="space-y-2.5 text-sm text-white/65">
+            <!-- Populated from CUAN_CONFIG -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>© <span id="footer-year"></span> CUAN. Seluruh hak cipta dilindungi.</p>
+        <p>Konsep desain minimalis editorial untuk kreator & brand modern.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PORTFOLIO DETAIL MODAL -->
+  <div id="portfolio-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-cuan-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-[24px] max-w-2xl w-full overflow-hidden shadow-2xl border border-cuan-beige max-h-[92vh] overflow-y-auto">
+      <div class="relative aspect-[4/3] bg-cuan-cream">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover object-center" />
+        <button id="modal-close-btn" type="button" aria-label="Tutup detail portfolio" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 text-cuan-black flex items-center justify-center shadow-sm hover:bg-cuan-cream transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8">
+        <span id="modal-category" class="inline-block text-[11px] font-medium uppercase tracking-[0.12em] text-cuan-muted mb-2"></span>
+        <h3 id="modal-title" class="heading-card text-cuan-black text-2xl mb-3"></h3>
+        <p id="modal-desc" class="text-sm text-cuan-muted leading-relaxed mb-5"></p>
+        <div class="rounded-xl bg-cuan-offwhite border border-cuan-beige p-4 text-xs text-cuan-muted mb-6">
+          Catatan: Visual ini merupakan foto konsep statis sebagai referensi gaya produksi, bukan file video aktif.
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button id="modal-order-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-cuan-black text-white px-6 py-3 text-xs sm:text-sm font-bold hover:bg-cuan-charcoal transition-colors">
+            Pesan Konsep Serupa
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button id="modal-dismiss-btn" type="button" class="rounded-full border border-cuan-beige px-6 py-3 text-xs sm:text-sm font-medium text-cuan-black hover:bg-cuan-cream transition-colors">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] rounded-full bg-cuan-black text-white px-5 py-3 text-xs font-medium shadow-lg"></div>
+
+  <script>
+    /**
+     * KONFIGURASI UTAMA WEBSITE CUAN
+     * Edit harga, jumlah video, revisi, dan kontak resmi di sini sebelum peluncuran.
+     * Jangan isi harga / nomor rekening fiktif jika belum ditetapkan secara resmi.
+     */
+    const CUAN_CONFIG = {
+      brandName: 'CUAN',
+      whatsappNumber: '', // Contoh format: '6281234567890' (biarkan kosong jika belum tersedia)
+      email: '',          // Contoh: 'halo@domainkamu.com'
+      instagram: '',      // Contoh: '@username_cuan'
+      extraFee: null,     // Isi angka (Rupiah) bila ada biaya tambahan, atau null
+      packages: [
+        {
+          id: 'basic',
+          name: 'BASIC',
+          tagline: 'Cocok untuk pemula.',
+          price: null, // Isi angka Rupiah atau biarkan null agar tampil "Sesuai Konfigurasi"
+          popular: false,
+          ctaLabel: 'Pilih Basic',
+          features: [
+            'Cocok untuk pemula.',
+            'Jumlah video sesuai ketentuan paket.',
+            'Visual promosi dasar.',
+            'Revisi sesuai ketentuan paket.'
+          ]
+        },
+        {
+          id: 'pro',
+          name: 'PRO',
+          tagline: 'Cocok untuk affiliate aktif.',
+          price: null,
+          popular: true,
+          ctaLabel: 'Pilih Pro',
+          features: [
+            'Cocok untuk affiliate aktif.',
+            'Jumlah video lebih banyak.',
+            'Visual lebih variatif.',
+            'Revisi sesuai ketentuan paket.'
+          ]
+        },
+        {
+          id: 'premium',
+          name: 'PREMIUM',
+          tagline: 'Cocok untuk kebutuhan konten intensif.',
+          price: null,
+          popular: false,
+          ctaLabel: 'Pilih Premium',
+          features: [
+            'Cocok untuk kebutuhan konten intensif.',
+            'Jumlah video paling lengkap.',
+            'Konsep visual lebih eksklusif.',
+            'Prioritas pengerjaan sesuai ketentuan paket.'
+          ]
+        }
+      ]
+    };
+
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 'skincare-commercial',
+        category: 'Skincare',
+        title: 'Skincare Commercial',
+        image: 'assets/image-10.jpg',
+        desc: 'Close-up botol serum di atas permukaan kaca dengan tetesan air, pencahayaan soft studio, dan latar belakang beige hangat untuk menonjolkan kesan bersih dan premium.'
+      },
+      {
+        id: 'lifestyle-product',
+        category: 'Lifestyle',
+        title: 'Lifestyle Product',
+        image: 'assets/image-11.jpg',
+        desc: 'Penggunaan produk skincare di depan cermin dengan pencahayaan pagi natural di kamar minimalis untuk membangun kedekatan emosional dengan audiens.'
+      },
+      {
+        id: 'affiliate-review',
+        category: 'Affiliate',
+        title: 'Affiliate Product Review',
+        image: 'assets/image-12.jpg',
+        desc: 'Content creator muda memperlihatkan produk langsung ke kamera smartphone di ruang kerja bersih—efektif untuk konten ulasan dan rekomendasi singkat.'
+      },
+      {
+        id: 'food-commercial',
+        category: 'F&B',
+        title: 'Food Commercial',
+        image: 'assets/image-13.jpg',
+        desc: 'Komposisi makanan dan minuman dengan tekstur tajam serta pencahayaan hangat layaknya kampanye iklan kafe modern.'
+      },
+      {
+        id: 'fashion-promotion',
+        category: 'Fashion',
+        title: 'Fashion Promotion',
+        image: 'assets/image-14.jpg',
+        desc: 'Gaya editorial fashion kasual minimalis di lingkungan urban modern dengan pose candid untuk memperkuat karakter brand pakaian.'
+      },
+      {
+        id: 'digital-product',
+        category: 'Digital',
+        title: 'Digital Product Promotion',
+        image: 'assets/image-15.jpg',
+        desc: 'Presentasi antarmuka produk digital di laptop dan smartphone pada meja kerja minimalis dengan cahaya natural yang rapi dan profesional.'
+      }
+    ];
+
+    const PAYMENT_METHOD_NOTES = {
+      'QRIS': 'Pada versi produksi, backend akan memanggil API Midtrans atau Xendit untuk menerbitkan kode QRIS dinamis beserta batas waktu pembayaran. Tidak ada QRIS statis palsu yang ditampilkan di pratinjau ini.',
+      'Transfer Bank': 'Pada versi produksi, pilihan bank serta nomor Virtual Account resmi akan ditarik langsung dari response payment gateway sesuai konfigurasi merchant Anda.',
+      'E-Wallet': 'Pada versi produksi, pelanggan akan diarahkan ke tautan otorisasi aplikasi dompet digital yang didukung gateway resmi dan statusnya diverifikasi lewat callback/webhook.'
+    };
+
+    const STORAGE_KEY = 'cuan_order_state_v1';
+
+    let appState = {
+      activeView: 'landing',
+      selectedCategory: 'Semua',
+      selectedPackageId: 'pro',
+      selectedPaymentMethod: '',
+      orderId: '',
+      paymentStatus: 'pending',
+      customer: {
+        name: '',
+        email: '',
+        whatsapp: '',
+        product: '',
+        link: '',
+        notes: '',
+        fileName: '',
+        filePreview: ''
+      }
+    };
+
+    function formatCurrency(val) {
+      if (val === null || val === undefined || val === '') {
+        return 'Sesuai Konfigurasi';
+      }
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+      }).format(val);
+    }
+
+    function getSelectedPackage() {
+      return CUAN_CONFIG.packages.find(p => p.id === appState.selectedPackageId) || CUAN_CONFIG.packages[1];
+    }
+
+    function generateOrderId() {
+      const now = new Date();
+      const datePart = String(now.getFullYear()).slice(-2) +
+        String(now.getMonth() + 1).padStart(2, '0') +
+        String(now.getDate()).padStart(2, '0');
+      const randPart = String(Math.floor(1000 + Math.random() * 9000));
+      return `CUAN-${datePart}-${randPart}`;
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          selectedPackageId: appState.selectedPackageId,
+          selectedPaymentMethod: appState.selectedPaymentMethod,
+          orderId: appState.orderId,
+          customer: {
+            ...appState.customer,
+            filePreview: '' // Hindari menyimpan data URL besar di localStorage
+          }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        // Abaikan jika penyimpanan dibatasi
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.selectedPackageId) appState.selectedPackageId = parsed.selectedPackageId;
+        if (parsed.selectedPaymentMethod) appState.selectedPaymentMethod = parsed.selectedPaymentMethod;
+        if (parsed.orderId) appState.orderId = parsed.orderId;
+        if (parsed.customer) {
+          appState.customer = { ...appState.customer, ...parsed.customer, filePreview: '' };
+        }
+      } catch (e) {
+        // Abaikan jika penyimpanan dibatasi
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__cuanToastTimer);
+      window.__cuanToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function switchView(viewName, scrollTargetId) {
+      appState.activeView = viewName;
+      document.querySelectorAll('.view-panel').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+
+      // Tutup menu mobile bila terbuka
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+      if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+
+      if (viewName === 'checkout') {
+        populateCheckoutSummary();
+        populateCheckoutForm();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (viewName === 'payment') {
+        if (!appState.orderId) appState.orderId = generateOrderId();
+        document.getElementById('payment-select-view').classList.remove('hidden');
+        document.getElementById('payment-status-view').classList.add('hidden');
+        populatePaymentSummary();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        if (scrollTargetId) {
+          setTimeout(() => {
+            const sec = document.getElementById(scrollTargetId);
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+          }, 40);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+      saveState();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPortfolioFilters() {
+      const wrap = document.getElementById('portfolio-filters');
+      if (!wrap) return;
+      const categories = ['Semua', ...new Set(PORTFOLIO_ITEMS.map(i => i.category))];
+      wrap.innerHTML = categories.map(cat => {
+        const active = cat === appState.selectedCategory;
+        return `<button type="button" data-cat="${cat}" class="rounded-full px-4 py-2 text-xs font-medium transition-colors border ${active ? 'bg-cuan-black text-white border-cuan-black' : 'bg-white text-cuan-muted border-cuan-beige hover:border-cuan-black hover:text-cuan-black'}">${cat}</button>`;
+      }).join('');
+
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.selectedCategory = btn.dataset.cat;
+          renderPortfolioFilters();
+          renderPortfolioGrid();
+        });
+      });
+    }
+
+    function renderPortfolioGrid() {
+      const grid = document.getElementById('portfolio-grid');
+      if (!grid) return;
+      const items = appState.selectedCategory === 'Semua'
+        ? PORTFOLIO_ITEMS
+        : PORTFOLIO_ITEMS.filter(i => i.category === appState.selectedCategory);
+
+      grid.innerHTML = items.map(item => `
+        <article class="portfolio-card card-base overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-cuan-cream">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" class="portfolio-img w-full h-full object-cover object-center" />
+            <span class="absolute top-4 left-4 rounded-full bg-white/90 backdrop-blur-sm border border-cuan-beige px-3 py-1 text-[11px] font-medium text-cuan-black">${item.category}</span>
+          </div>
+          <div class="p-6 flex items-center justify-between gap-4 mt-auto">
+            <div>
+              <h3 class="heading-card text-cuan-black">${item.title}</h3>
+              <p class="text-xs text-cuan-muted mt-0.5">Konsep Visual Statis</p>
+            </div>
+            <button type="button" data-portfolio-id="${item.id}" class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-cuan-beige px-4 py-2 text-xs font-bold text-cuan-black hover:bg-cuan-black hover:text-white hover:border-cuan-black transition-colors">
+              Lihat Detail
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-portfolio-id]').forEach(btn => {
+        btn.addEventListener('click', () => openPortfolioModal(btn.dataset.portfolioId));
+      });
+    }
+
+    function openPortfolioModal(id) {
+      const item = PORTFOLIO_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('modal-img').src = item.image;
+      document.getElementById('modal-img').alt = item.title;
+      document.getElementById('modal-category').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.desc;
+      document.getElementById('portfolio-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closePortfolioModal() {
+      document.getElementById('portfolio-modal').classList.add('hidden');
+    }
+
+    function renderPricingGrid() {
+      const grid = document.getElementById('pricing-grid');
+      if (!grid) return;
+      grid.innerHTML = CUAN_CONFIG.packages.map(pkg => {
+        const isPop = pkg.popular;
+        return `
+          <article class="rounded-[24px] p-7 sm:p-8 flex flex-col border transition-all duration-300 hover:-translate-y-1 ${isPop ? 'bg-cuan-black text-white border-cuan-black shadow-xl' : 'bg-cuan-offwhite text-cuan-black border-cuan-beige hover:border-cuan-sand'}">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="font-heading text-xl font-extrabold tracking-tight">${pkg.name}</h3>
+              ${isPop ? '<span class="rounded-full bg-white text-cuan-black px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Populer</span>' : ''}
+            </div>
+            <p class="text-sm ${isPop ? 'text-white/70' : 'text-cuan-muted'} mb-6">${pkg.tagline}</p>
+
+            <div class="pb-6 mb-6 border-b ${isPop ? 'border-white/15' : 'border-cuan-beige'}">
+              <div class="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight">
+                ${pkg.price === null ? 'Sesuai Konfigurasi' : formatCurrency(pkg.price)}
+              </div>
+              <p class="text-xs mt-1 ${isPop ? 'text-white/55' : 'text-cuan-muted'}">
+                ${pkg.price === null ? 'Harga ditetapkan melalui CUAN_CONFIG' : 'Pembayaran per pesanan paket'}
+              </p>
+            </div>
+
+            <ul class="space-y-3.5 text-sm mb-8 flex-1">
+              ${pkg.features.map(f => `
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 shrink-0 mt-0.5 ${isPop ? 'text-white' : 'text-cuan-black'}"></i>
+                  <span class="${isPop ? 'text-white/85' : 'text-cuan-charcoal'}">${f}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            <button type="button" data-select-pkg="${pkg.id}" class="w-full rounded-full py-3.5 px-6 text-xs sm:text-sm font-bold transition-colors ${isPop ? 'bg-white text-cuan-black hover:bg-cuan-cream' : 'bg-cuan-black text-white hover:bg-cuan-charcoal'}">
+              ${pkg.ctaLabel}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-select-pkg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.selectedPackageId = btn.dataset.selectPkg;
+          appState.orderId = generateOrderId();
+          saveState();
+          switchView('checkout');
+          showToast(`Paket ${getSelectedPackage().name} dipilih.`);
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderFooterContacts() {
+      const wrap = document.getElementById('footer-contacts');
+      if (!wrap) return;
+      const lines = [];
+      if (CUAN_CONFIG.whatsappNumber) {
+        lines.push(`<li><a href="https://wa.me/${CUAN_CONFIG.whatsappNumber}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp Admin</a></li>`);
+      } else {
+        lines.push(`<li class="text-white/45">WhatsApp: Atur di konfigurasi resmi</li>`);
+      }
+      if (CUAN_CONFIG.email) {
+        lines.push(`<li><a href="mailto:${CUAN_CONFIG.email}" class="hover:text-white transition-colors">${CUAN_CONFIG.email}</a></li>`);
+      } else {
+        lines.push(`<li class="text-white/45">Email: Atur di konfigurasi resmi</li>`);
+      }
+      if (CUAN_CONFIG.instagram) {
+        lines.push(`<li>Instagram: ${CUAN_CONFIG.instagram}</li>`);
+      } else {
+        lines.push(`<li class="text-white/45">Instagram: Atur di konfigurasi resmi</li>`);
+      }
+      wrap.innerHTML = lines.join('');
+    }
+
+    function populateCheckoutSummary() {
+      const pkg = getSelectedPackage();
+      document.getElementById('summary-pkg-name').textContent = pkg.name;
+      document.getElementById('summary-pkg-desc').textContent = pkg.tagline;
+      const badge = document.getElementById('summary-pkg-badge');
+      if (pkg.popular) badge.classList.remove('hidden'); else badge.classList.add('hidden');
+
+      document.getElementById('summary-pkg-features').innerHTML = pkg.features
+        .map(f => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cuan-black"></span>${f}</li>`).join('');
+
+      document.getElementById('summary-pkg-price').textContent = formatCurrency(pkg.price);
+      const extra = CUAN_CONFIG.extraFee;
+      document.getElementById('summary-extra-fee').textContent = extra ? formatCurrency(extra) : 'Tidak ada';
+      const total = pkg.price === null ? null : pkg.price + (extra || 0);
+      document.getElementById('summary-total').textContent = formatCurrency(total);
+    }
+
+    function populateCheckoutForm() {
+      document.getElementById('input-name').value = appState.customer.name || '';
+      document.getElementById('input-email').value = appState.customer.email || '';
+      document.getElementById('input-whatsapp').value = appState.customer.whatsapp || '';
+      document.getElementById('input-product').value = appState.customer.product || '';
+      document.getElementById('input-link').value = appState.customer.link || '';
+      document.getElementById('input-notes').value = appState.customer.notes || '';
+      document.getElementById('upload-filename').textContent = appState.customer.fileName || 'Belum ada file dipilih';
+      if (appState.customer.filePreview) {
+        document.getElementById('upload-preview-img').src = appState.customer.filePreview;
+        document.getElementById('upload-preview-wrap').classList.remove('hidden');
+      } else {
+        document.getElementById('upload-preview-wrap').classList.add('hidden');
+      }
+    }
+
+    function setFieldError(inputId, errId, message) {
+      const inp = document.getElementById(inputId);
+      const err = document.getElementById(errId);
+      if (message) {
+        if (inp) inp.classList.add('input-error');
+        if (err) { err.textContent = message; err.classList.remove('hidden'); }
+        return false;
+      } else {
+        if (inp) inp.classList.remove('input-error');
+        if (err) { err.textContent = ''; err.classList.add('hidden'); }
+        return true;
+      }
+    }
+
+    function validateCheckoutForm() {
+      const name = document.getElementById('input-name').value.trim();
+      const email = document.getElementById('input-email').value.trim();
+      const whatsapp = document.getElementById('input-whatsapp').value.trim();
+      const product = document.getElementById('input-product').value.trim();
+      const link = document.getElementById('input-link').value.trim();
+      const notes = document.getElementById('input-notes').value.trim();
+
+      const okName = setFieldError('input-name', 'err-name', name.length >= 2 ? '' : 'Nama lengkap wajib diisi minimal 2 karakter.');
+      const okEmail = setFieldError('input-email', 'err-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Masukkan alamat email aktif yang valid.');
+      const cleanWa = whatsapp.replace(/\D/g, '');
+      const okWa = setFieldError('input-whatsapp', 'err-whatsapp', cleanWa.length >= 9 ? '' : 'Masukkan nomor WhatsApp yang valid.');
+      const okProd = setFieldError('input-product', 'err-product', product.length >= 2 ? '' : 'Nama produk wajib diisi.');
+      let validUrl = false;
+      try {
+        const u = new URL(link);
+        validUrl = u.protocol === 'http:' || u.protocol === 'https:';
+      } catch (e) { validUrl = false; }
+      const okLink = setFieldError('input-link', 'err-link', validUrl ? '' : 'Masukkan link produk valid (diawali https://).');
+
+      if (okName && okEmail && okWa && okProd && okLink) {
+        appState.customer.name = name;
+        appState.customer.email = email;
+        appState.customer.whatsapp = whatsapp;
+        appState.customer.product = product;
+        appState.customer.link = link;
+        appState.customer.notes = notes;
+        saveState();
+        return true;
+      }
+      return false;
+    }
+
+    function populatePaymentSummary() {
+      const pkg = getSelectedPackage();
+      const total = pkg.price === null ? null : pkg.price + (CUAN_CONFIG.extraFee || 0);
+      document.getElementById('pay-order-id').textContent = appState.orderId || '-';
+      document.getElementById('pay-customer-name').textContent = appState.customer.name || '-';
+      document.getElementById('pay-package-name').textContent = pkg.name;
+      document.getElementById('pay-method-label').textContent = appState.selectedPaymentMethod || 'Belum dipilih';
+      document.getElementById('pay-total').textContent = formatCurrency(total);
+
+      document.querySelectorAll('.payment-method-card').forEach(card => {
+        const active = card.dataset.method === appState.selectedPaymentMethod;
+        card.classList.toggle('border-cuan-black', active);
+        card.classList.toggle('ring-1', active);
+        card.classList.toggle('ring-cuan-black', active);
+        card.classList.toggle('border-cuan-beige', !active);
+        const radio = card.querySelector('.method-radio');
+        if (radio) {
+          radio.innerHTML = active ? '<span class="w-2.5 h-2.5 rounded-full bg-cuan-black"></span>' : '';
+          radio.classList.toggle('border-cuan-black', active);
+          radio.classList.toggle('border-cuan-sand', !active);
+        }
+      });
+
+      const detail = document.getElementById('payment-method-detail');
+      if (appState.selectedPaymentMethod && PAYMENT_METHOD_NOTES[appState.selectedPaymentMethod]) {
+        detail.textContent = PAYMENT_METHOD_NOTES[appState.selectedPaymentMethod];
+      } else {
+        detail.textContent = 'Pilih salah satu metode pembayaran di atas untuk melihat instruksi integrasi.';
+      }
+    }
+
+    function renderPaymentStatus(status) {
+      appState.paymentStatus = status;
+      document.querySelectorAll('.status-pill').forEach(btn => {
+        const active = btn.dataset.statusPreview === status;
+        btn.classList.toggle('bg-cuan-black', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-cuan-black', active);
+        btn.classList.toggle('bg-white', !active);
+      });
+
+      const pkg = getSelectedPackage();
+      const wrap = document.getElementById('status-card-content');
+      const waText = encodeURIComponent(`Halo Admin CUAN, saya ingin mengonfirmasi pesanan ${appState.orderId} paket ${pkg.name} atas nama ${appState.customer.name || '-'}.`);
+      const waButton = CUAN_CONFIG.whatsappNumber
+        ? `<a href="https://wa.me/${CUAN_CONFIG.whatsappNumber}?text=${waText}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-cuan-black text-white px-7 py-3.5 text-sm font-bold hover:bg-cuan-charcoal transition-colors"><i data-lucide="message-circle" class="w-4 h-4"></i>Hubungi Admin melalui WhatsApp</a>`
+        : `<button type="button" id="wa-unconfigured-btn" class="inline-flex items-center justify-center gap-2 rounded-full bg-cuan-black text-white px-7 py-3.5 text-sm font-bold hover:bg-cuan-charcoal transition-colors"><i data-lucide="message-circle" class="w-4 h-4"></i>Hubungi Admin melalui WhatsApp</button>`;
+
+      if (status === 'pending') {
+        wrap.innerHTML = `
+          <div class="w-14 h-14 mx-auto rounded-full bg-cuan-cream flex items-center justify-center text-cuan-black mb-5">
+            <i data-lucide="clock" class="w-6 h-6"></i>
+          </div>
+          <h2 class="heading-section text-cuan-black text-2xl sm:text-3xl mb-3">Menunggu Konfirmasi Pembayaran.</h2>
+          <p class="text-sm text-cuan-muted max-w-md mx-auto mb-6">
+            Nomor pesanan <strong class="text-cuan-black">${appState.orderId}</strong> via <strong>${appState.selectedPaymentMethod}</strong>. Pada sistem produksi, halaman ini memeriksa status transaksi secara otomatis dari webhook Midtrans/Xendit.
+          </p>
+          <button type="button" id="check-status-btn" class="inline-flex items-center justify-center gap-2 rounded-full bg-cuan-black text-white px-7 py-3.5 text-sm font-bold hover:bg-cuan-charcoal transition-colors">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            Periksa Status Pembayaran
+          </button>
+        `;
+      } else if (status === 'success') {
+        wrap.innerHTML = `
+          <div class="w-14 h-14 mx-auto rounded-full bg-cuan-black flex items-center justify-center text-white mb-5">
+            <i data-lucide="check" class="w-6 h-6"></i>
+          </div>
+          <span class="inline-block text-[11px] font-medium px-3 py-1 rounded-full bg-cuan-cream text-cuan-muted mb-3">Pratinjau UI — Wajib Verifikasi Server</span>
+          <h2 class="heading-section text-cuan-black text-2xl sm:text-3xl mb-3">Pembayaran Berhasil!</h2>
+          <p class="text-sm text-cuan-muted max-w-md mx-auto mb-6">
+            Terima kasih, <strong class="text-cuan-black">${appState.customer.name || 'Pelanggan'}</strong>. Pesanan <strong class="text-cuan-black">${appState.orderId}</strong> untuk paket <strong class="text-cuan-black">${pkg.name}</strong> telah tercatat.
+          </p>
+          <div class="rounded-2xl bg-cuan-offwhite border border-cuan-beige p-4 text-xs text-cuan-muted mb-7 text-left space-y-1.5 max-w-sm mx-auto">
+            <div class="flex justify-between"><span>Produk</span><span class="text-cuan-black font-medium">${appState.customer.product || '-'}</span></div>
+            <div class="flex justify-between"><span>Paket</span><span class="text-cuan-black font-medium">${pkg.name}</span></div>
+            <div class="flex justify-between"><span>Metode</span><span class="text-cuan-black font-medium">${appState.selectedPaymentMethod}</span></div>
+          </div>
+          ${waButton}
+        `;
+      } else if (status === 'failed') {
+        wrap.innerHTML = `
+          <div class="w-14 h-14 mx-auto rounded-full bg-red-50 flex items-center justify-center text-red-700 mb-5">
+            <i data-lucide="alert-circle" class="w-6 h-6"></i>
+          </div>
+          <h2 class="heading-section text-cuan-black text-2xl sm:text-3xl mb-3">Pembayaran Gagal.</h2>
+          <p class="text-sm text-cuan-muted max-w-md mx-auto mb-7">
+            Transaksi untuk pesanan <strong class="text-cuan-black">${appState.orderId}</strong> tidak dapat diproses. Silakan coba kembali atau pilih metode pembayaran lain.
+          </p>
+          <button type="button" id="retry-payment-btn" class="inline-flex items-center justify-center gap-2 rounded-full bg-cuan-black text-white px-7 py-3.5 text-sm font-bold hover:bg-cuan-charcoal transition-colors">
+            Coba Pilih Metode Lain
+          </button>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <div class="w-14 h-14 mx-auto rounded-full bg-cuan-cream flex items-center justify-center text-cuan-muted mb-5">
+            <i data-lucide="hourglass" class="w-6 h-6"></i>
+          </div>
+          <h2 class="heading-section text-cuan-black text-2xl sm:text-3xl mb-3">Pembayaran Kedaluwarsa.</h2>
+          <p class="text-sm text-cuan-muted max-w-md mx-auto mb-7">
+            Batas waktu pembayaran untuk pesanan <strong class="text-cuan-black">${appState.orderId}</strong> telah berakhir. Buat ulang permintaan pembayaran untuk melanjutkan.
+          </p>
+          <button type="button" id="restart-order-btn" class="inline-flex items-center justify-center gap-2 rounded-full bg-cuan-black text-white px-7 py-3.5 text-sm font-bold hover:bg-cuan-charcoal transition-colors">
+            Ulangi Proses Pembayaran
+          </button>
+        `;
+      }
+
+      const checkBtn = document.getElementById('check-status-btn');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => {
+          showToast('Membutuhkan webhook backend Midtrans/Xendit untuk verifikasi langsung.');
+        });
+      }
+      const waUnconf = document.getElementById('wa-unconfigured-btn');
+      if (waUnconf) {
+        waUnconf.addEventListener('click', () => {
+          showToast('Atur CUAN_CONFIG.whatsappNumber untuk mengaktifkan tautan WhatsApp.');
+        });
+      }
+      const retryBtn = document.getElementById('retry-payment-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          document.getElementById('payment-status-view').classList.add('hidden');
+          document.getElementById('payment-select-view').classList.remove('hidden');
+        });
+      }
+      const restartBtn = document.getElementById('restart-order-btn');
+      if (restartBtn) {
+        restartBtn.addEventListener('click', () => {
+          appState.orderId = generateOrderId();
+          populatePaymentSummary();
+          document.getElementById('payment-status-view').classList.add('hidden');
+          document.getElementById('payment-select-view').classList.remove('hidden');
+        });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function initObservers() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => observer.observe(el));
+    }
+
+    function bindEvents() {
+      // Navbar scroll style
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 24) navbar.classList.add('navbar-scrolled');
+        else navbar.classList.remove('navbar-scrolled');
+      }, { passive: true });
+
+      // Mobile menu toggle
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileToggle.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileToggle.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      // Nav links
+      document.querySelectorAll('[data-nav="landing"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView('landing', link.dataset.scroll);
+        });
+      });
+
+      // CTAs
+      ['nav-cta-btn', 'mobile-cta-btn', 'hero-start-btn', 'motion-cta-btn', 'bottom-cta-btn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => switchView('landing', 'harga'));
+      });
+      document.getElementById('hero-portfolio-btn').addEventListener('click', () => switchView('landing', 'portfolio'));
+
+      // Back buttons
+      document.getElementById('back-to-landing-btn').addEventListener('click', () => switchView('landing', 'harga'));
+      document.getElementById('change-package-btn').addEventListener('click', () => switchView('landing', 'harga'));
+      document.getElementById('back-to-checkout-btn').addEventListener('click', () => switchView('checkout'));
+
+      // Modal events
+      document.getElementById('modal-close-btn').addEventListener('click', closePortfolioModal);
+      document.getElementById('modal-dismiss-btn').addEventListener('click', closePortfolioModal);
+      document.getElementById('modal-order-btn').addEventListener('click', () => {
+        closePortfolioModal();
+        switchView('landing', 'harga');
+      });
+      document.getElementById('portfolio-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'portfolio-modal') closePortfolioModal();
+      });
+
+      // File upload preview
+      document.getElementById('input-file').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 5 * 1024 * 1024) {
+          setFieldError('input-file', 'err-file', 'Ukuran file maksimal 5 MB.');
+          return;
+        }
+        setFieldError('input-file', 'err-file', '');
+        appState.customer.fileName = file.name;
+        document.getElementById('upload-filename').textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          appState.customer.filePreview = ev.target.result;
+          document.getElementById('upload-preview-img').src = ev.target.result;
+          document.getElementById('upload-preview-wrap').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('remove-file-btn').addEventListener('click', () => {
+        document.getElementById('input-file').value = '';
+        appState.customer.fileName = '';
+        appState.customer.filePreview = '';
+        document.getElementById('upload-filename').textContent = 'Belum ada file dipilih';
+        document.getElementById('upload-preview-wrap').classList.add('hidden');
+      });
+
+      // Checkout submit
+      document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (validateCheckoutForm()) {
+          switchView('payment');
+        } else {
+          showToast('Periksa kembali kolom yang masih belum sesuai.');
+        }
+      });
+
+      // Payment method selection
+      document.querySelectorAll('.payment-method-card').forEach(card => {
+        card.addEventListener('click', () => {
+          appState.selectedPaymentMethod = card.dataset.method;
+          document.getElementById('err-payment-method').classList.add('hidden');
+          populatePaymentSummary();
+          saveState();
+        });
+      });
+
+      // Pay Now -> open status preview
+      document.getElementById('pay-now-btn').addEventListener('click', () => {
+        if (!appState.selectedPaymentMethod) {
+          const err = document.getElementById('err-payment-method');
+          err.textContent = 'Silakan pilih salah satu metode pembayaran terlebih dahulu.';
+          err.classList.remove('hidden');
+          return;
+        }
+        document.getElementById('payment-select-view').classList.add('hidden');
+        document.getElementById('payment-status-view').classList.remove('hidden');
+        renderPaymentStatus('pending');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('[data-status-preview]').forEach(btn => {
+        btn.addEventListener('click', () => renderPaymentStatus(btn.dataset.statusPreview));
+      });
+
+      document.getElementById('back-to-payment-select-btn').addEventListener('click', () => {
+        document.getElementById('payment-status-view').classList.add('hidden');
+        document.getElementById('payment-select-view').classList.remove('hidden');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      loadState();
+      renderPortfolioFilters();
+      renderPortfolioGrid();
+      renderPricingGrid();
+      renderFooterContacts();
+      bindEvents();
+      initObservers();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
